@@ -1,6 +1,6 @@
 cask "window-switcher" do
-  version "1.0.0"
-  sha256 "efb4424d9bcda12b45811f308924dc00b5787c375afb1223e17b9df5037c01ac"
+  version "1.1.0"
+  sha256 "e0f3cc1cbbe6c3aba009b18a11db87a7665f976a4b7acff6fdde13d43d1db052"
 
   url "https://github.com/TheLegend96/WindowSwitcher/releases/download/v#{version}/WindowSwitcher.dmg"
   name "Window Switcher"

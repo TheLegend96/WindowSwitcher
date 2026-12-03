@@ -1058,6 +1058,14 @@ public struct ScreenshotEditorRootView: View {
                 ) {
                     state.onRequestTogglePin?()
                 }
+                if isFolioAvailable {
+                    toolbarIconButton(
+                        icon: "square.stack.3d.up",
+                        tooltip: "Save to Folio library"
+                    ) {
+                        saveToFolioLibrary()
+                    }
+                }
 
                 Divider().frame(height: 16).padding(.horizontal, 4)
 
@@ -1322,6 +1330,54 @@ public struct ScreenshotEditorRootView: View {
             ToastHUDController.shared.showSimpleToast(message: "Saved Animated GIF to Downloads", icon: "sparkles")
         } else {
             savePNGToDownloads()
+        }
+    }
+
+    private var isFolioAvailable: Bool {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.custom.folio") != nil ||
+        FileManager.default.fileExists(atPath: (NSHomeDirectory() as NSString).appendingPathComponent("Documents/Folio Vault"))
+    }
+
+    private func saveToFolioLibrary() {
+        guard let flattened = ScreenshotEditorCanvasNSView.renderFlattenedImage(state: state),
+              let tiff = flattened.tiffRepresentation,
+              let rep = NSBitmapImageRep(data: tiff),
+              let pngData = rep.representation(using: .png, properties: [:]) else { return }
+
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
+        let title = "Capture \(formatter.string(from: Date()))"
+
+        let tempURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folio-import-\(UUID().uuidString).png")
+        do {
+            try pngData.write(to: tempURL, options: .atomic)
+        } catch {
+            ToastHUDController.shared.showSimpleToast(message: "Failed preparing Folio export", icon: "exclamationmark.triangle")
+            return
+        }
+
+        var comps = URLComponents()
+        comps.scheme = "folio"
+        comps.host = "import"
+        comps.queryItems = [
+            URLQueryItem(name: "file", value: tempURL.path),
+            URLQueryItem(name: "title", value: title),
+            URLQueryItem(name: "sourceApp", value: "Window Switcher")
+        ]
+
+        if NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.custom.folio") != nil,
+           let folioURL = comps.url,
+           NSWorkspace.shared.open(folioURL) {
+            NSSound.beep()
+            ToastHUDController.shared.showSimpleToast(message: "Sent capture to Folio", icon: "square.stack.3d.up")
+        } else {
+            let inboxDir = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Documents/Folio Vault/Inbox", isDirectory: true)
+            try? FileManager.default.createDirectory(at: inboxDir, withIntermediateDirectories: true)
+            let destURL = inboxDir.appendingPathComponent("\(title).png")
+            try? FileManager.default.copyItem(at: tempURL, to: destURL)
+            NSSound.beep()
+            ToastHUDController.shared.showSimpleToast(message: "Saved to Folio Inbox folder", icon: "tray.and.arrow.down.fill")
         }
     }
 }

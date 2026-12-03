@@ -38,28 +38,30 @@ macOS Command-Tab switches between *entire applications*, not individual windows
 
 ---
 
-## 🚀 Download & Installation
+## Download & Installation
+
+<p align="center">
+  <img src="docs/images/install-guide.png" width="900" alt="How to Install Window Switcher on macOS (4-Step Gatekeeper & Permissions Guide)" />
+</p>
 
 ### Option 1: Direct Download (Recommended)
 1. **[Download WindowSwitcher.dmg](https://github.com/TheLegend96/WindowSwitcher/releases/latest)** from the latest release.
-2. Open the downloaded `.dmg` file and drag **WindowSwitcher.app** into your **Applications** folder.
-3. Launch **Window Switcher** from Applications or Spotlight.
-4. When prompted, grant two standard macOS system permissions in **System Settings > Privacy & Security**:
-   - **Accessibility**: Needed to detect shortcut triggers and switch active windows.
-   - **Screen Recording**: Needed by Apple ScreenCaptureKit to display live 60 FPS previews (100% private and on-device).
+2. Open `WindowSwitcher.dmg` and drag **WindowSwitcher.app** into your **Applications** folder, then double-click it to launch.
+3. If macOS displays **"WindowSwitcher" Not Opened** (malware / unverified developer check because this open-source app isn't Apple-notarized):
+   - Click **`Done`** (do **not** click *Move to Trash*).
+   - Open **System Settings → Privacy & Security**, scroll down to the **Security** section, click **`Open Anyway`** next to *WindowSwitcher*, and authenticate with Touch ID or your Mac password.
+4. When the onboarding window appears, click **`Grant Access`** for two on-device permissions:
+   - **Accessibility**: Needed to detect global shortcut triggers and switch active windows.
+   - **Screen Recording**: Needed by Apple ScreenCaptureKit to stream live 60 FPS previews and capture screenshots (100% private and on-device).
 
-> [!NOTE]
-> **First-Time macOS Gatekeeper Notice**
-> Because Window Switcher is an independent open-source project and not distributed through the Mac App Store, macOS Gatekeeper may display a prompt on first launch stating *"Apple cannot check it for malicious software"* or *"unidentified developer"*.
-> 
-> **This is Apple's standard security prompt for all free open-source Mac apps (like AltTab, Rectangle, and OBS).** You only need to authorize it once:
-> 
-> - **In System Settings**: Open **System Settings > Privacy & Security**, scroll down to the **Security** section, and click **"Open Anyway"** next to *WindowSwitcher was blocked*.
-> - **Or via Terminal (Instant 1-Click Fix)**:
->   ```bash
->   xattr -cr /Applications/WindowSwitcher.app
->   ```
-> Once opened the first time, macOS remembers your choice forever.
+<details>
+<summary>Alternative for advanced users: authorize via Terminal</summary>
+
+```bash
+xattr -cr /Applications/WindowSwitcher.app
+```
+
+</details>
 
 ---
 
@@ -93,7 +95,16 @@ curl -fsSL https://raw.githubusercontent.com/TheLegend96/WindowSwitcher/main/ins
 
 ---
 
-## 🎨 Designed for macOS
+## Screenshot & Backdrop Studio + Designed for macOS
+
+Capture any window or screen region and open it straight in the infinite-canvas Studio (`Space`/two-finger pan, pinch/two-finger zoom, Hand tool `H`):
+- **Backdrops & Mac Wallpapers**: Wrap captures with curated macOS Sequoia/Sonoma/Ventura wallpapers, custom PNG/JPEG/animated GIF backdrops, gradients, or inline color picker — without jagged shadow halos.
+- **Area-Selectable Grab Text (`G`)**: Drag to select any exact region and copy crisp on-device Vision OCR text.
+- **Annotate, Spotlight & Export**: Crop (`K`), Redact/Blur (`B`), Marker Highlight (`P`), Spotlight (`S`), Step Counters (`N`), Arrow Callouts (`A`), Text (`T`), Boxes (`R`), Spacing Ruler (`D`), and Copy/Save/Pin.
+
+<p align="center">
+  <img src="docs/images/designer-studio.png" width="850" alt="Screenshot & Backdrop Studio" />
+</p>
 
 <p align="center">
   <img src="docs/images/settings-appearance.png" width="850" alt="Appearance Settings" />
