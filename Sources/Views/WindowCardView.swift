@@ -340,6 +340,13 @@ public struct WindowCardView: View {
     // MARK: - 4. Live Preview Thumbnail Card View
     private var cardBodyView: some View {
         let size = settings.cardSize
+        let titleInk: Color = isLightHUD
+            ? (isSelected ? .black : Color.black.opacity(0.86))
+            : (isSelected ? .white : Color.white.opacity(0.88))
+        let iconFallbackInk: Color = isLightHUD ? Color.black.opacity(0.65) : Color.white.opacity(0.8)
+        let closeFgInk: Color = isLightHUD ? Color.black.opacity(0.82) : .white.opacity(0.9)
+        let closeBgInk: Color = isLightHUD ? Color.black.opacity(0.10) : Color.white.opacity(0.25)
+        let hoverCardFill: Color = isLightHUD ? Color.black.opacity(0.05) : Color.white.opacity(0.06)
 
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
@@ -352,12 +359,12 @@ public struct WindowCardView: View {
                 } else {
                     Image(systemName: "macwindow")
                         .font(.system(size: 13))
-                        .foregroundColor(.white.opacity(0.8))
+                        .foregroundColor(iconFallbackInk)
                 }
 
                 Text(window.windowTitle.isEmpty ? window.appName : window.windowTitle)
                     .font(.system(size: 11.5, weight: .medium))
-                    .foregroundColor(isSelected ? .white : Color.white.opacity(0.88))
+                    .foregroundColor(titleInk)
                     .lineLimit(1)
                     .truncationMode(.tail)
 
@@ -367,9 +374,9 @@ public struct WindowCardView: View {
                     Button(action: onClose) {
                         Image(systemName: "xmark")
                             .font(.system(size: 8, weight: .bold))
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundColor(closeFgInk)
                             .padding(3.5)
-                            .background(Color.white.opacity(0.25))
+                            .background(closeBgInk)
                             .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
@@ -388,12 +395,12 @@ public struct WindowCardView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .stroke(Color.white.opacity(0.12), lineWidth: 0.5)
+                                .stroke(isLightHUD ? Color.black.opacity(0.08) : Color.white.opacity(0.12), lineWidth: 0.5)
                         )
                 } else if window.isCapturing {
                     ZStack {
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(Color.black.opacity(0.25))
+                            .fill(isLightHUD ? Color.black.opacity(0.06) : Color.black.opacity(0.25))
 
                         if let icon = window.appIcon {
                             Image(nsImage: icon)
@@ -419,11 +426,11 @@ public struct WindowCardView: View {
                         } else {
                             Image(systemName: "macwindow")
                                 .font(.system(size: size.iconSize * 0.6))
-                                .foregroundColor(.white.opacity(0.5))
+                                .foregroundColor(iconFallbackInk)
                         }
 
                         Capsule()
-                            .fill(Color.white.opacity(0.35))
+                            .fill(isLightHUD ? Color.black.opacity(0.25) : Color.white.opacity(0.35))
                             .frame(width: 14, height: 2.5)
                             .padding(.top, 2)
                     }
@@ -437,7 +444,7 @@ public struct WindowCardView: View {
         .frame(width: computedCardWidth, height: size.cardHeight)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(isSelected ? settings.accentColor.opacity(0.20) : (window.isHovered ? Color.white.opacity(0.06) : Color.clear))
+                .fill(isSelected ? settings.accentColor.opacity(isLightHUD ? 0.14 : 0.20) : (window.isHovered ? hoverCardFill : Color.clear))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)

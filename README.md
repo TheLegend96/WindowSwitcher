@@ -1,62 +1,93 @@
-# Window Switcher for macOS
-
 <p align="center">
-  <img src="Resources/AppIcon-CobaltAzure.png" width="128" height="128" alt="Window Switcher Icon" style="border-radius: 28px;" />
+  <img src="docs/images/app-icon.png" width="128" height="128" alt="Window Switcher" />
 </p>
 
+<h1 align="center">Window Switcher for macOS</h1>
+
 <p align="center">
-  <strong>The fast, elegant window switcher designed for macOS.</strong><br>
-  Cycle through individual windows with live previews, fluid keyboard navigation, and an authentic Apple Liquid Glass interface.
+  <strong>Jump straight to any open window — not just the app.</strong><br>
+  Live previews, fast keyboard switching, and clean screenshot tools designed to feel right at home on your Mac.
 </p>
 
 <p align="center">
   <a href="https://github.com/TheLegend96/WindowSwitcher/releases/latest">
-    <img src="https://img.shields.io/github/v/release/TheLegend96/WindowSwitcher?color=007AFF&label=Download%20Latest%20DMG" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/TheLegend96/WindowSwitcher?color=0A84FF&label=Download%20for%20Mac" alt="Download Latest Release" />
   </a>
-  <img src="https://img.shields.io/badge/Platform-macOS%2014%2B-000000?logo=apple" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon-blue" alt="Apple Silicon Native" />
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
+  <img src="https://img.shields.io/badge/macOS-14%2B-1D1D1F?logo=apple" alt="macOS 14+" />
+  <img src="https://img.shields.io/badge/Apple%20Silicon-Native-0A84FF" alt="Apple Silicon" />
+  <img src="https://img.shields.io/badge/License-MIT-6E6E73" alt="MIT License" />
+</p>
+
+<p align="center">
+  <img src="docs/images/switcher-hero.png" width="880" alt="Window Switcher HUD showing live window previews over a macOS desktop" />
 </p>
 
 ---
 
-<p align="center">
-  <img src="docs/images/switcher-hero.png" width="850" alt="Window Switcher HUD" />
-</p>
+## Why Window Switcher
 
-## Why Window Switcher?
+When you press `Command + Tab` on a Mac, it switches between entire applications rather than individual windows. If you have several browser windows or documents open at once, macOS stacks them together.
 
-macOS Command-Tab switches between *entire applications*, not individual windows. If you have five browser windows or multiple code editor projects open, macOS bunches them all together.
+Window Switcher lets you step directly to the exact window you want:
 
-**Window Switcher solves this.** It brings true window-by-window switching to your Mac with:
-- **Individual Window Targeting**: Jump directly to any open document, tab, or editor instantly.
-- **Shottr-Style Screen Text Recognition (OCR)**: Press `⌥ Option + W` (or customizable trigger) to drag a selection box on your active screen and copy text from any application, image, or video directly to your clipboard.
-- **Authentic Apple Liquid Glass HUD**: Built with native macOS system materials, subtle specular light-catch borders, and smooth continuous squircle curvature.
-- **Hardware-Accelerated 60 FPS Previews**: Powered by Apple’s ScreenCaptureKit engine directly on the GPU for zero-lag, instant visual updates.
-- **Search While Switching**: Simply start typing any word to immediately filter your open windows in real-time.
-- **100% Free & Open**: No subscriptions, no ads, no "Pro" paywalls.
+- **Switch window by window**: See every open window across your desktop or current Space in one place.
+- **Live window previews**: View real-time thumbnails so you can spot the right document or page before switching.
+- **Type to filter**: Start typing the name of an app or window title while the switcher is open to narrow down instantly.
+- **Close windows on the spot**: Press `W` while highlighting any window to close it cleanly without switching to it first.
+- **Built-in Screenshot Studio & Text Grab**: Snap any window or screen region, wrap it with a macOS wallpaper backdrop, hide sensitive areas, or copy text straight out of images and videos.
+- **Private and offline**: Everything stays on your Mac. No accounts, no subscriptions, and zero network tracking.
 
 ---
 
-## Download & Installation
+## Four Ways to Switch
+
+Choose the layout that fits your workflow in **Preferences → Appearance**. Switch between full live previews, a clean `Command + Tab` icon bar, compact cards, or a scannable list.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/switcher-compact-cards.png" width="420" alt="Compact Cards Mode" /><br>
+      <sub><strong>Compact Cards</strong> — crisp app icons paired with window titles</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/switcher-app-icons.png" width="420" alt="App Icons Mode" /><br>
+      <sub><strong>App Icons</strong> — familiar macOS Command-Tab dock feel</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/images/switcher-window-titles.png" width="460" alt="Window Titles Mode" /><br>
+      <sub><strong>Window Titles</strong> — compact, searchable list for heavy multitasking</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Installation
+
+Because Window Switcher is free and open-source outside the Mac App Store, macOS asks you to approve it once on first launch. The visual guide below walks through all four steps:
 
 <p align="center">
-  <img src="docs/images/install-guide.png" width="900" alt="How to Install Window Switcher on macOS (4-Step Gatekeeper & Permissions Guide)" />
+  <img src="docs/images/install-guide.png" width="880" alt="4-step macOS installation guide: drag to Applications, click Done, Open Anyway in Privacy & Security, and turn on Accessibility and Screen Recording switches" />
 </p>
 
-### Option 1: Direct Download (Recommended)
-1. **[Download WindowSwitcher.dmg](https://github.com/TheLegend96/WindowSwitcher/releases/latest)** from the latest release.
-2. Open `WindowSwitcher.dmg` and drag **WindowSwitcher.app** into your **Applications** folder, then double-click it to launch.
-3. If macOS displays **"WindowSwitcher" Not Opened** (malware / unverified developer check because this open-source app isn't Apple-notarized):
-   - Click **`Done`** (do **not** click *Move to Trash*).
-   - Open **System Settings → Privacy & Security**, scroll down to the **Security** section, click **`Open Anyway`** next to *WindowSwitcher*, and authenticate with Touch ID or your Mac password.
-4. When the onboarding window appears, click **`Grant Access`** for two on-device permissions:
-   - **Accessibility**: Needed to detect global shortcut triggers and switch active windows.
-   - **Screen Recording**: Needed by Apple ScreenCaptureKit to stream live 60 FPS previews and capture screenshots (100% private and on-device).
+1. **[Download WindowSwitcher.dmg](https://github.com/TheLegend96/WindowSwitcher/releases/latest)**, open it, drag **WindowSwitcher.app** into **Applications**, and double-click it to launch.
+2. When macOS says it could not verify the app, click **`Done`** *(do not click Move to Trash)*.
+3. Open **System Settings → Privacy & Security**, scroll down to **Security**, click **`Open Anyway`**, and confirm with Touch ID or your Mac password.
+4. Still in **System Settings → Privacy & Security**, turn on the **WindowSwitcher** switch under both:
+   - **Accessibility** *(needed for global shortcuts and switching windows)*
+   - **Screen Recording** *(needed to show live window previews and capture screenshots — click **Quit & Reopen** if macOS prompts)*
 
 <details>
-<summary>Alternative for advanced users: authorize via Terminal</summary>
+<summary>Alternative: 1-line Terminal install & Homebrew</summary>
 
+Install automatically into `/Applications`:
+```bash
+curl -fsSL https://raw.githubusercontent.com/TheLegend96/WindowSwitcher/main/install-app.sh | bash
+```
+
+Or clear Gatekeeper quarantine manually after dragging the app:
 ```bash
 xattr -cr /Applications/WindowSwitcher.app
 ```
@@ -65,96 +96,79 @@ xattr -cr /Applications/WindowSwitcher.app
 
 ---
 
-### Option 2: 1-Line Terminal Quick Install
-Automatically downloads the latest release, installs it to `/Applications`, configures Gatekeeper permissions, and launches the app:
-```bash
-curl -fsSL https://raw.githubusercontent.com/TheLegend96/WindowSwitcher/main/install-app.sh | bash
-```
+## Capture, Frame & Copy Text
+
+Press `⌥ Option + S` to freeze your screen and capture any area or single window cleanly with a native shadow — or press `⌥ Option + W` to drag over any image, video, or window and copy the text inside it straight to your clipboard.
+
+<p align="center">
+  <img src="docs/images/designer-studio.png" width="860" alt="Window Switcher Screenshot & Backdrop Studio showing macOS wallpaper backdrops" />
+</p>
+
+- **Backdrops & Mac Wallpapers**: Wrap any capture in curated macOS wallpapers, gradients, solid colors, or animated GIF loops without halo edges around windows.
+- **Annotate & Redact**: Highlight with **Spotlight (`S`)**, hide sensitive info with **Blur (`B`)**, mark steps (`N`), draw arrows (`A`), crop (`K`), or **Grab Text (`G`)** from a chosen box.
+- **Trackpad-Ready Canvas**: Pan smoothly with two fingers or the **Hand tool (`H`)**, pinch to zoom, and copy, save, or pin captures on top of other windows.
 
 ---
 
-### 🔒 100% Private, Local & Open Source
-- **Zero Network Tracking**: Window Switcher does not make any telemetry calls or track analytics.
-- **On-Device GPU Mirroring**: Previews are rendered directly via Apple's local ScreenCaptureKit GPU pipeline and never leave your Mac.
-- **Inspect the Code**: Every line of code is open-source and auditable right here on GitHub.
+## Everyday Shortcuts
 
----
-
-## ⌨️ How to Use
-
-| Action | Shortcut |
+| What you want to do | Shortcut |
 | :--- | :--- |
-| **Cycle forward** through open windows | Hold `⌥ Option` and tap `Tab` (or `⌘ Command + Tab`) |
-| **Cycle backward** | Hold `⌥ Option + ⇧ Shift` and tap `Tab` |
-| **Switch & focus window** | Release the modifier key (`⌥ Option` or `⌘ Command`) |
-| **Close a window directly** | Press `W` while highlighting any window card |
-| **Instant filter / search** | Type letters while the switcher is open (e.g. `Figma`, `Code`, `Safari`) |
-| **Navigate with arrows or mouse** | Use `←` / `→` arrow keys or hover and click with your trackpad |
-| **Capture & copy screen text (OCR)** | Press `⌥ Option + W` (customizable) and drag a box |
-| **Cancel switcher / selection** | Press `Esc` |
+| Switch to the next window | Hold `⌥ Option` (or `⌘ Command`) and tap `Tab` |
+| Switch to the previous window | Add `⇧ Shift` + `Tab` |
+| Open the highlighted window | Release `⌥ Option` / `⌘ Command` |
+| Search while switching | Start typing any app or title |
+| Close the highlighted window | Press `W` |
+| Capture an area or window | `⌥ Option + S` *(or active window `⌥ Option + ⇧ Shift + S`)* |
+| Copy text from anywhere on screen | `⌥ Option + W` |
+| Cancel without switching | Press `Esc` |
 
 ---
 
-## Screenshot & Backdrop Studio + Designed for macOS
+## Designed for macOS
 
-Capture any window or screen region and open it straight in the infinite-canvas Studio (`Space`/two-finger pan, pinch/two-finger zoom, Hand tool `H`):
-- **Backdrops & Mac Wallpapers**: Wrap captures with curated macOS Sequoia/Sonoma/Ventura wallpapers, custom PNG/JPEG/animated GIF backdrops, gradients, or inline color picker — without jagged shadow halos.
-- **Area-Selectable Grab Text (`G`)**: Drag to select any exact region and copy crisp on-device Vision OCR text.
-- **Annotate, Spotlight & Export**: Crop (`K`), Redact/Blur (`B`), Marker Highlight (`P`), Spotlight (`S`), Step Counters (`N`), Arrow Callouts (`A`), Text (`T`), Boxes (`R`), Spacing Ruler (`D`), and Copy/Save/Pin.
+Fine-tune shortcuts, glass translucency, card sizing, app exclusions, and automatic updates directly inside **Preferences**.
 
-<p align="center">
-  <img src="docs/images/designer-studio.png" width="850" alt="Screenshot & Backdrop Studio" />
-</p>
-
-<p align="center">
-  <img src="docs/images/settings-appearance.png" width="850" alt="Appearance Settings" />
-</p>
-
-- **Customizable Appearance**: Choose between live window thumbnails, clean app icons, or compact text titles.
-- **Optics & Glass Craft**: Fine-tune background opacity, specular hairline highlights, corner curvature, and drop shadow depth.
-- **Screen OCR & Controls**: Customize your activation shortcut and text recognition hotkey with complete freedom.
-
-<p align="center">
-  <img src="docs/images/settings-controls.png" width="850" alt="Controls & Screen OCR Settings" />
-</p>
-
-- **Automatic In-App Updates**: Check for the latest releases directly from Settings with one click.
-
-<p align="center">
-  <img src="docs/images/settings-general.png" width="850" alt="General Settings & In-App Updates" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/settings-appearance.png" width="430" alt="Appearance Settings" />
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/settings-controls.png" width="430" alt="Switcher Trigger & Scope Settings" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/settings-screenshots.png" width="430" alt="Screenshot & Text Capture Shortcuts" />
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/settings-general.png" width="430" alt="General Settings & In-App Updates" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🛠️ For Developers: Building from Source
+<details>
+<summary>For Developers: Building from Source (macOS 14+ / Apple Silicon)</summary>
 
-If you want to modify the source code or build the project yourself:
+Requires Xcode Command Line Tools (`xcode-select --install`).
 
-### Prerequisites
-- macOS 14.0 (Sonoma) or newer
-- Apple Silicon Mac (M1/M2/M3/M4)
-- Xcode Command Line Tools (`xcode-select --install`)
-
-### Compile & Run
 ```bash
-# Clone the repository
 git clone https://github.com/TheLegend96/WindowSwitcher.git
 cd WindowSwitcher
-
-# Build the signed application bundle
 ./build.sh
-
-# Install into /Applications and launch
 ./install.sh
 ```
 
-To create a clean, shareable `.dmg` installer:
+Create a distributable `.dmg` installer:
 ```bash
 ./create_dmg.sh
 ```
 
----
+</details>
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License.
+Window Switcher is open-source under the MIT License.

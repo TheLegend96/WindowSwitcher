@@ -111,7 +111,11 @@ public struct SwitcherOverlayView: View {
     }
 
     private var hudContent: some View {
-        VStack(spacing: settings.switcherStyle == .titles ? 6 : 12) {
+        let isLightHUD = settings.themeMode == .light
+        let hudPrimaryInk: Color = isLightHUD ? Color.black.opacity(0.88) : .white
+        let hudSecondaryInk: Color = isLightHUD ? Color.black.opacity(0.55) : .white.opacity(0.6)
+
+        return VStack(spacing: settings.switcherStyle == .titles ? 6 : 12) {
             // MARK: - 1. Real-Time Search Bar (Visible only when typing)
             if !state.searchText.isEmpty {
                 HStack(spacing: 8) {
@@ -121,28 +125,28 @@ public struct SwitcherOverlayView: View {
 
                     Text(state.searchText)
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.white)
+                        .foregroundColor(hudPrimaryInk)
 
                     Text("(\(activeWindows.count) of \(state.windows.count))")
                         .font(.system(size: 11))
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundColor(hudSecondaryInk)
 
                     Spacer()
 
                     Button(action: { state.searchText = "" }) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 12))
-                            .foregroundColor(.white.opacity(0.6))
+                            .foregroundColor(hudSecondaryInk)
                     }
                     .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
-                .background(Color.black.opacity(0.42))
+                .background(isLightHUD ? Color.black.opacity(0.06) : Color.black.opacity(0.42))
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color.white.opacity(0.15), lineWidth: 0.8)
+                        .stroke(isLightHUD ? Color.black.opacity(0.10) : Color.white.opacity(0.15), lineWidth: 0.8)
                 )
                 .padding(.horizontal, 4)
             }
@@ -152,10 +156,10 @@ public struct SwitcherOverlayView: View {
                 VStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 30))
-                        .foregroundColor(.white.opacity(0.4))
+                        .foregroundColor(hudSecondaryInk)
                     Text("No windows matching \"\(state.searchText)\"")
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.white.opacity(0.8))
+                        .foregroundColor(hudPrimaryInk)
                 }
                 .frame(width: 420, height: 120)
             } else if settings.switcherStyle == .titles {

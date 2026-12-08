@@ -84,62 +84,69 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
             let expandCustomColor = (notif.userInfo?["expandCustomColor"] as? String) == "true"
             let addSpotlight = (notif.userInfo?["spotlight"] as? String) == "true"
             let isWindowShot = (notif.userInfo?["windowShot"] as? String) == "true"
+            let customImagePath = notif.userInfo?["imagePath"] as? String
+            let skipSampleAnnotations = (notif.userInfo?["skipSamples"] as? String) == "true"
 
             Task { @MainActor in
-                // Generate a sample preview image
-                let baseSize = NSSize(width: 800, height: 500)
-                let baseImg = NSImage(size: baseSize, flipped: false) { rect in
-                    let clipPath = NSBezierPath(roundedRect: rect, xRadius: isWindowShot ? 12 : 0, yRadius: isWindowShot ? 12 : 0)
-                    clipPath.addClip()
+                let finalImage: NSImage
+                if let customPath = customImagePath,
+                   let loadedImg = NSImage(contentsOfFile: customPath) {
+                    finalImage = loadedImg
+                } else {
+                    // Generate a sample preview image
+                    let baseSize = NSSize(width: 800, height: 500)
+                    let baseImg = NSImage(size: baseSize, flipped: false) { rect in
+                        let clipPath = NSBezierPath(roundedRect: rect, xRadius: isWindowShot ? 12 : 0, yRadius: isWindowShot ? 12 : 0)
+                        clipPath.addClip()
 
-                    NSColor.windowBackgroundColor.setFill()
-                    rect.fill()
+                        NSColor.windowBackgroundColor.setFill()
+                        rect.fill()
 
-                    if isWindowShot {
-                        // Synthetic macOS titlebar so test matches a genuine captured macOS window
-                        let bar = NSRect(x: 0, y: rect.height - 32, width: rect.width, height: 32)
-                        NSColor(white: 0.96, alpha: 1.0).setFill()
-                        bar.fill()
-                        NSColor.separatorColor.setFill()
-                        NSRect(x: 0, y: rect.height - 32.5, width: rect.width, height: 0.8).fill()
-                        let dots: [NSColor] = [
-                            NSColor(red: 1, green: 0.37, blue: 0.34, alpha: 1),
-                            NSColor(red: 1, green: 0.74, blue: 0.18, alpha: 1),
-                            NSColor(red: 0.16, green: 0.79, blue: 0.25, alpha: 1)
-                        ]
-                        for (idx, c) in dots.enumerated() {
-                            c.setFill()
-                            NSBezierPath(ovalIn: NSRect(x: 14 + CGFloat(idx) * 18, y: rect.height - 21, width: 10, height: 10)).fill()
+                        if isWindowShot {
+                            // Synthetic macOS titlebar so test matches a genuine captured macOS window
+                            let bar = NSRect(x: 0, y: rect.height - 32, width: rect.width, height: 32)
+                            NSColor(white: 0.96, alpha: 1.0).setFill()
+                            bar.fill()
+                            NSColor.separatorColor.setFill()
+                            NSRect(x: 0, y: rect.height - 32.5, width: rect.width, height: 0.8).fill()
+                            let dots: [NSColor] = [
+                                NSColor(red: 1, green: 0.37, blue: 0.34, alpha: 1),
+                                NSColor(red: 1, green: 0.74, blue: 0.18, alpha: 1),
+                                NSColor(red: 0.16, green: 0.79, blue: 0.25, alpha: 1)
+                            ]
+                            for (idx, c) in dots.enumerated() {
+                                c.setFill()
+                                NSBezierPath(ovalIn: NSRect(x: 14 + CGFloat(idx) * 18, y: rect.height - 21, width: 10, height: 10)).fill()
+                            }
                         }
+
+                        let text = "WindowSwitcher Editor Preview" as NSString
+                        text.draw(at: NSPoint(x: 40, y: 432), withAttributes: [
+                            .font: NSFont.systemFont(ofSize: 22, weight: .bold),
+                            .foregroundColor: NSColor.labelColor
+                        ])
+                        let cardRect = NSRect(x: 40, y: 120, width: 720, height: 280)
+                        NSColor.controlBackgroundColor.setFill()
+                        NSBezierPath(roundedRect: cardRect, xRadius: 12, yRadius: 12).fill()
+                        NSColor.separatorColor.setStroke()
+                        NSBezierPath(roundedRect: cardRect, xRadius: 12, yRadius: 12).stroke()
+                        let secret = "TOKEN: sk_live_98123_redacted" as NSString
+                        secret.draw(at: NSPoint(x: 530, y: 44), withAttributes: [
+                            .font: NSFont.monospacedSystemFont(ofSize: 13, weight: .semibold),
+                            .foregroundColor: NSColor.labelColor
+                        ])
+                        return true
                     }
 
-                    let text = "WindowSwitcher Editor Preview" as NSString
-                    text.draw(at: NSPoint(x: 40, y: 432), withAttributes: [
-                        .font: NSFont.systemFont(ofSize: 22, weight: .bold),
-                        .foregroundColor: NSColor.labelColor
-                    ])
-                    let cardRect = NSRect(x: 40, y: 120, width: 720, height: 280)
-                    NSColor.controlBackgroundColor.setFill()
-                    NSBezierPath(roundedRect: cardRect, xRadius: 12, yRadius: 12).fill()
-                    NSColor.separatorColor.setStroke()
-                    NSBezierPath(roundedRect: cardRect, xRadius: 12, yRadius: 12).stroke()
-                    let secret = "TOKEN: sk_live_98123_redacted" as NSString
-                    secret.draw(at: NSPoint(x: 530, y: 44), withAttributes: [
-                        .font: NSFont.monospacedSystemFont(ofSize: 13, weight: .semibold),
-                        .foregroundColor: NSColor.labelColor
-                    ])
-                    return true
-                }
-
-                let finalImage: NSImage
-                if isWindowShot, let baseCG = baseImg.cgImage(forProposedRect: nil, context: nil, hints: nil) {
-                    finalImage = ScreenshotCoordinator.renderAppleWindowWithDropShadow(
-                        windowImage: baseCG,
-                        windowSize: baseSize,
-                        scale: 2.0
-                    ).nsImage
-                } else {
-                    finalImage = baseImg
+                    if isWindowShot, let baseCG = baseImg.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+                        finalImage = ScreenshotCoordinator.renderAppleWindowWithDropShadow(
+                            windowImage: baseCG,
+                            windowSize: baseSize,
+                            scale: 2.0
+                        ).nsImage
+                    } else {
+                        finalImage = baseImg
+                    }
                 }
 
                 ScreenshotEditorWindowController.shared.show(
@@ -147,7 +154,9 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
                     sourceRect: NSRect(origin: .zero, size: finalImage.size),
                     hasEmbeddedShadow: isWindowShot
                 )
-                ScreenshotEditorWindowController.shared.addSampleAnnotationsForTesting(selectedIndex: selIdx)
+                if !skipSampleAnnotations {
+                    ScreenshotEditorWindowController.shared.addSampleAnnotationsForTesting(selectedIndex: selIdx)
+                }
 
                 let frameStyle: WindowFrameStyle = (frameStr == "window") ? .macOSWindow : (frameStr == "card" ? .card : .none)
                 let backdropType: BackdropType
